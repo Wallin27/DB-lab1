@@ -1,3 +1,8 @@
+DROP TABLE IF EXISTS results;
+DROP TABLE IF EXISTS athletes;
+DROP TABLE IF EXISTS competitions;
+DROP TABLE IF EXISTS sponsors;
+
 CREATE TABLE sponsors (
 	sponsor_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 	name VARCHAR(100) NOT NULL
@@ -18,7 +23,7 @@ CREATE TABLE athletes (
 	nationality CHAR(3),
 	sponsor_id INT,
 
-	FOREIGN KEY(sponsor_id) REFERENCES sponsors(sponsor_id) ON DELETE SET NULL
+	FOREIGN KEY(sponsor_id) REFERENCES sponsors(sponsor_id) ON DELETE SET NULL,
 
 	CHECK (gender IN ('male', 'female', 'other'))
 );
