@@ -51,9 +51,9 @@ WHERE
 SELECT * FROM results WHERE athlete_id = 1 AND comp_id = 5;
 
 -- DELETE demostration
-SELECT name, sponsor_id FROM athletes WHERE athlete_id = 7;
+SELECT name, sponsor_id FROM athletes WHERE athlete_id = 8;
 
 DELETE FROM results
 WHERE athlete_id = 8 AND comp_id = 5;
 
-SELECT name, sponsor_id FROM athletes WHERE athlete_id = 7;
+SELECT name, sponsor_id FROM athletes WHERE athlete_id = 8;
