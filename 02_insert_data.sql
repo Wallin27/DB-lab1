@@ -1,3 +1,5 @@
+TRUNCATE results, athletes, competitions, sponsors RESTART IDENTITY CASCADE;
+
 INSERT INTO
 	sponsors (name)
 VALUES
