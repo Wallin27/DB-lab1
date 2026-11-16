@@ -144,6 +144,7 @@ SELECT
     od.order_id,
     od.product_id,
     od.unit_price,
+    od.discount, 
     od.quantity
 FROM
     orders AS o
@@ -153,7 +154,7 @@ WHERE
 
 -- total value
 SELECT
-    SUM(od.unit_price * od.quantity)
+    SUM(od.unit_price * od.quantity * (1 - od.discount))
 FROM
     orders AS o
     JOIN order_details AS od ON o.order_id = od.order_id
@@ -164,18 +165,14 @@ WHERE
 SELECT
     p.product_name,
     c.category_name,
-    od.discount,
-    SUM(od.unit_price * od.quantity) AS total_value,
-    SUM(od.unit_price * od.quantity * (1 - od.discount)) AS total_value_discounted
+    SUM(od.quantity) AS total_sold
 FROM
     products AS p
     JOIN categories AS c ON p.category_id = c.category_id
     JOIN order_details AS od ON p.product_id = od.product_id
 GROUP BY
     p.product_name,
-    c.category_name,
-    od.discount;
-
+    c.category_name;
 
 -- 2.18
 SELECT
