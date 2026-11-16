@@ -164,14 +164,18 @@ WHERE
 SELECT
     p.product_name,
     c.category_name,
-    SUM(od.quantity) AS total_sold
+    od.discount,
+    SUM(od.unit_price * od.quantity) AS total_value,
+    SUM(od.unit_price * od.quantity * (1 - od.discount)) AS total_value_discounted
 FROM
     products AS p
     JOIN categories AS c ON p.category_id = c.category_id
     JOIN order_details AS od ON p.product_id = od.product_id
 GROUP BY
     p.product_name,
-    c.category_name;
+    c.category_name,
+    od.discount;
+
 
 -- 2.18
 SELECT
