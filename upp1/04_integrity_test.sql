@@ -43,7 +43,7 @@ SELECT
 FROM
     athletes
 WHERE
-    athlete_id = 3; -- sponsor_id = 2
+    athlete_id = 3; 
 
 UPDATE athletes
 SET
