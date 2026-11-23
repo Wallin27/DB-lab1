@@ -1,0 +1,30 @@
+@model List<FwtApp.Models.Athlete>
+
+<h1>Athlets</h1>
+<table class="table">
+	<tr>
+		<th>
+			Name
+		</th>
+		<th>
+			Nationality
+		</th>
+		<th>
+			Score
+		</th>
+	</tr>
+	@foreach (var i in Model)
+	{
+		<tr>
+			<td>
+				@i.Name
+			</td>
+			<td>
+				@i.Nationality
+			</td>
+			<td>
+				@i.Score
+			</td>
+		</tr>
+	}
+</table>
