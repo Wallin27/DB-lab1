@@ -5,8 +5,23 @@ namespace FwtApp.Controllers
 {
     public class AthletesController : Controller
     {
+        private readonly List<Athlete> athletes =
+        [
+            new Athlete { Name = "Léa Dubois",      Nationality = "FRA", Score = 95 },
+            new Athlete { Name = "Sindre Ødegård",  Nationality = "NOR", Score = 93 },
+            new Athlete { Name = "Elin Sjöström",   Nationality = "SWE", Score = 85 },
+            new Athlete { Name = "Jakob Müller",    Nationality = "AUT", Score = 88 },
+            new Athlete { Name = "Pau Vilaró",      Nationality = "ESP", Score = 88 },
+            new Athlete { Name = "Hanna Kowalczyk", Nationality = "POL", Score = 84 },
+            new Athlete { Name = "Liam O'Connor",   Nationality = "CAN", Score = 90 },
+            new Athlete { Name = "Chloé Renaud",    Nationality = "SUI", Score = 88 },
+            new Athlete { Name = "Takumi Satō",     Nationality = "JPN", Score = 84 },
+            new Athlete { Name = "Freja Næss",      Nationality = "NOR", Score = 69 },
+
+        ];
+
         // GET: AthletesController
-        public ActionResult Index()
+        public IActionResult Index()
         {
             return View();
         }
