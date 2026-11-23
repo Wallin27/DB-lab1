@@ -21,10 +21,9 @@ namespace FwtApp.Controllers
         ];
 
         // GET: AthletesController
-        public IActionResult Athletes()
+        public IActionResult Index()
         {
             return View(athletes);
         }
-
     }
 }
