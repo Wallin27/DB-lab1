@@ -5,7 +5,7 @@ namespace FwtApp.Controllers
 {
     public class AthletesController : Controller
     {
-        private readonly List<Athlete> athletes =
+        private static readonly List<Athlete> athletes =
         [
             new Athlete { Name = "Léa Dubois",      Nationality = "FRA", Score = 95 },
             new Athlete { Name = "Sindre Ødegård",  Nationality = "NOR", Score = 93 },
@@ -21,9 +21,9 @@ namespace FwtApp.Controllers
         ];
 
         // GET: AthletesController
-        public IActionResult Index()
+        public IActionResult Athletes()
         {
-            return View();
+            return View(athletes);
         }
 
     }
