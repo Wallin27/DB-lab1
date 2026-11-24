@@ -7,35 +7,64 @@
 <h1>
     Statistics
 </h1>
-<p>Average score: @ViewData["AverageScore"]</p>
-<p>Highest score: @ViewData["HighestScore"]</p>
-<p>Best athlete: @ViewBag.BestAthlete.Name</p>
 
-<table class="table">
-    <tr>
-        <th>
-            Name
-        </th>
-        <th>
-            Nationality
-        </th>
-        <th>
-            Score
-        </th>
-    </tr>
-    @foreach (var athlete in Model)
-    {
+@if (Model.Count == 0)
+{
+    <p>No athletes yet.</p>
+}
+else
+{
+    <div class="row mb-4">
+        <div class="col">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Average score</h5>
+                    <p class="card-text fs-3">@ViewData["AverageScore"]</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Highest Score</h5>
+                    <p class="card-text fs-3">@ViewData["HighestScore"]</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Best Athlete</h5>
+                    <p class="card-text fs-3">@ViewBag.BestAthlete.Name</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <table class="table">
         <tr>
-            <td>
-                @athlete.Name
-            </td>
-            <td>
-                @athlete.Nationality
-            </td>
-            <td>
-                @athlete.Score
-            </td>
+            <th>
+                Name
+            </th>
+            <th>
+                Nationality
+            </th>
+            <th>
+                Score
+            </th>
         </tr>
-    }
-</table>
+        @foreach (var athlete in Model)
+        {
+            <tr>
+                <td>
+                    @athlete.Name
+                </td>
+                <td>
+                    @athlete.Nationality
+                </td>
+                <td>
+                    @athlete.Score
+                </td>
+            </tr>
+        }
+    </table>
 }
