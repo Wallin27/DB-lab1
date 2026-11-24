@@ -25,5 +25,19 @@ namespace FwtApp.Controllers
         {
             return View(athletes);
         }
+
+        public IActionResult Statistics()
+        {
+            var averageScore = athletes.Average(athlete => athlete.Score);
+            var highestScore = athletes.Max(athlete => athlete.Score);
+            var bestAthlete = athletes.OrderByDescending(athlete => athlete.Score).First();
+            var ranking = athletes.OrderByDescending(athlete => athlete.Score).ToList();
+
+            ViewData["AverageScore"] = averageScore;
+            ViewData["HighestScore"] = highestScore;
+            ViewBag.BestAthlete = bestAthlete;
+            return View(ranking);
+        }
+        
     }
 }
