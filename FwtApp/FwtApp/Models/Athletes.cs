@@ -7,6 +7,7 @@ public class Athlete
 	[Required(ErrorMessage = "Name is required")]
 	public string Name { get; set; } = "";
 
+	[Required(ErrorMessage = "Nationality is required")]
 	[StringLength(3, MinimumLength = 3, ErrorMessage = "Nationality must be exactly 3 letters")]
 	public string Nationality { get; set; } = "";
 
