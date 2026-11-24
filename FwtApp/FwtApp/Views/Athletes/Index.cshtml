@@ -1,9 +1,12 @@
 @model List<FwtApp.Models.Athlete>
 
 @{
-    ViewData["Title"] = "List of Athletes";
+	ViewData["Title"] = "List of Athletes";
 }
 <h1>Athletes</h1>
+
+<a asp-action="Create" class="btn btn-primary mb-3">Add athlete</a>
+
 <table class="table">
 	<tr>
 		<th>
@@ -15,6 +18,8 @@
 		<th>
 			Score
 		</th>
+		<th style="width: 1%;"></th>. @* For styling edit and delite button *@
+		
 	</tr>
 	@foreach (var athlete in Model)
 	{
@@ -27,6 +32,13 @@
 			</td>
 			<td>
 				@athlete.Score
+			</td>
+			<td class="text-nowrap"> <a asp-action="Edit" asp-route-id="@athlete.Id"
+											class="btn btn-sm btn-outline-secondary">Edit</a>
+				<form asp-action="Delete" asp-route-id="@athlete.Id" method="post" class="d-inline"
+					  onsubmit="return confirm('Are you sure you want to delete @athlete.Name?');">
+					<button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+				</form>
 			</td>
 		</tr>
 	}
