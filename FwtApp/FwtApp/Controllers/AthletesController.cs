@@ -20,12 +20,13 @@ namespace FwtApp.Controllers
 
         ];
 
-        // GET: AthletesController
+        [HttpGet]
         public IActionResult Index()
         {
             return View(athletes);
         }
 
+        [HttpGet]
         public IActionResult Statistics()
         {
             var averageScore = athletes.Average(athlete => athlete.Score);
@@ -37,6 +38,12 @@ namespace FwtApp.Controllers
             ViewData["HighestScore"] = highestScore;
             ViewBag.BestAthlete = bestAthlete;
             return View(ranking);
+        }
+
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View();
         }
         
     }
