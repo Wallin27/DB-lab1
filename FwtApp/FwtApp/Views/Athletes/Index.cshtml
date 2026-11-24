@@ -16,17 +16,17 @@
 			Score
 		</th>
 	</tr>
-	@foreach (var i in Model)
+	@foreach (var athlete in Model)
 	{
 		<tr>
 			<td>
-				@i.Name
+				@athlete.Name
 			</td>
 			<td>
-				@i.Nationality
+				@athlete.Nationality
 			</td>
 			<td>
-				@i.Score
+				@athlete.Score
 			</td>
 		</tr>
 	}
